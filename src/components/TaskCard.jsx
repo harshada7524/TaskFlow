@@ -1,4 +1,6 @@
-export default function TaskCard({ title, children }) {
+import { memo } from "react";
+
+function TaskCard({ title, children }) {
   return (
     <div className="theme-panel p-6 rounded-3xl shadow-lg border hover:shadow-2xl transition-all duration-300">
 
@@ -13,3 +15,5 @@ export default function TaskCard({ title, children }) {
     </div>
   );
 }
+
+export default memo(TaskCard);

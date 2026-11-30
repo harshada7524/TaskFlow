@@ -159,3 +159,207 @@ main section {
   transition: background-color 0.3s ease, color 0.3s ease,
     border-color 0.3s ease;
 }
+/* ==============================
+   DAY 11 - RESPONSIVE DESIGN
+============================== */
+
+/* Prevent horizontal scrolling */
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+/* Better touch interactions */
+button,
+select,
+input,
+textarea {
+  min-height: 44px;
+}
+
+button {
+  touch-action: manipulation;
+}
+
+/* Responsive mobile layout */
+@media (max-width: 639px) {
+  .app-shell {
+    padding: 12px !important;
+  }
+
+  .app-shell h1 {
+    font-size: 1.65rem;
+    line-height: 1.3;
+  }
+
+  .app-shell h2 {
+    overflow-wrap: anywhere;
+  }
+
+  .app-shell header {
+    align-items: stretch;
+  }
+
+  .app-shell main {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .app-shell section,
+  .app-shell form {
+    min-width: 0;
+  }
+
+  .app-shell input,
+  .app-shell select,
+  .app-shell textarea {
+    width: 100%;
+    max-width: 100%;
+    font-size: 16px;
+  }
+}
+
+/* Tablet layout */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .app-shell {
+    padding: 20px !important;
+  }
+
+  .app-shell main {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* Responsive sidebar */
+@media (max-width: 1023px) {
+  #taskflow-sidebar {
+    width: min(280px, 85vw);
+    overflow-y: auto;
+    border-radius: 0 24px 24px 0;
+    padding-bottom: 32px;
+  }
+}
+
+/* Responsive modal */
+@media (max-width: 639px) {
+  .task-detail-modal {
+    padding: 16px;
+    max-height: 90dvh;
+    overflow-y: auto;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* =================================
+   DAY 13 - ANIMATIONS & MICRO-INTERACTIONS
+================================= */
+
+/* Smooth page transitions */
+.page-transition {
+  animation: pageFadeIn 0.4s ease-out;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Button hover effects */
+button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Card hover effects */
+.task-card,
+.stat-card,
+.project-card {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.task-card:hover,
+.stat-card:hover,
+.project-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(100, 70, 150, 0.12);
+}
+
+/* Modal animation */
+.modal-animation {
+  animation: modalEnter 0.3s ease-out;
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Loading skeleton */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #eee8f8 25%,
+    #f8f5fc 50%,
+    #eee8f8 75%
+  );
+  background-size: 200% 100%;
+  animation: skeletonLoading 1.5s infinite;
+  border-radius: 10px;
+}
+
+@keyframes skeletonLoading {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

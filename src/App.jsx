@@ -10,6 +10,7 @@ import ProgressChart from "./components/ProgressChart";
 import CompletionChart from "./components/CompletionChart";
 import TimelineChart from "./components/TimelineChart";
 import KanbanBoard from "./components/KanbanBoard";
+import useTaskStore from "./store/useTaskStore";
 const projects = [
   {
     id: 1,
@@ -79,35 +80,40 @@ const activities = [
 function App() {
   const [name, setName] = useState("");
   const [isOpen, setIsOpen] = useState(false);
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [activePage, setActivePage] = useState("Home");
   const [search, setSearch] = useState("");
-  const [tasks, setTasks] = useState([
-  {
-    id: 1,
-    title: "Design homepage",
-    description: "Create homepage UI",
-    status: "To Do",
-    priority: "High"
-  },
-  {
-    id: 2,
-    title: "Build dashboard",
-    description: "Complete dashboard charts",
-    status: "In Progress",
-    priority: "Medium"
-  },
-  {
-    id: 3,
-    title: "Test application",
-    description: "Check application features",
-    status: "Completed",
-    priority: "Low"
-  }
-]);
+  const tasks = useTaskStore(state => state.tasks);
+const setTasks = useTaskStore(state => state.setTasks);
+const fetchAllTasks = useTaskStore(state => state.fetchAllTasks);
    const [theme, setTheme] = useState(() => {
   return localStorage.getItem("taskflow-theme") || "light";
 });
-
+useEffect(() => {
+  fetchAllTasks([
+    {
+      id: 1,
+      title: "Design homepage",
+      description: "Create homepage UI",
+      status: "To Do",
+      priority: "High"
+    },
+    {
+      id: 2,
+      title: "Build dashboard",
+      description: "Complete dashboard charts",
+      status: "In Progress",
+      priority: "Medium"
+    },
+    {
+      id: 3,
+      title: "Test application",
+      description: "Check application features",
+      status: "Completed",
+      priority: "Low"
+    }
+  ]);
+}, [fetchAllTasks]);
 useEffect(() => {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem("taskflow-theme", theme);
@@ -171,7 +177,17 @@ const toggleTheme = () => {
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-[230px_1fr] gap-6">
 
         {/* SIDEBAR */}
-           <aside className="theme-panel rounded-3xl p-6 shadow-xl border">
+           <aside
+  id="taskflow-sidebar"
+  aria-label="Main navigation"
+  className={`theme-panel rounded-3xl p-6 shadow-xl border
+    fixed inset-y-0 left-0 z-50 w-[260px] h-full
+    transform transition-transform duration-300
+    lg:relative lg:inset-auto lg:w-auto lg:h-auto
+    lg:translate-x-0
+    ${isSidebarOpen ? "translate-x-0" : "-translate-x-full"}
+  `}
+>
           <h2 className="text-2xl font-extrabold text-purple-700 mb-10">
             ✨ TaskFlow
           </h2>
@@ -183,6 +199,7 @@ const toggleTheme = () => {
                 onClick={() => {
                   setActivePage(item.name);
                   setSearch("");
+                  setIsSidebarOpen(false);
                 }}
                 className={`w-full text-left p-3 rounded-xl font-semibold transition-all ${
                   activePage === item.name
@@ -204,12 +221,30 @@ const toggleTheme = () => {
           </div>
 
         </aside>
+        {isSidebarOpen && (
+  <button
+    type="button"
+    aria-label="Close sidebar"
+    onClick={() => setIsSidebarOpen(false)}
+    className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+  />
+)}
 
         {/* MAIN CONTENT */}
         <main className="min-w-0">
 
           {/* HEADER */}
           <header className="flex flex-col md:flex-row justify-between items-center gap-5 mb-8">
+            <button
+  type="button"
+  onClick={() => setIsSidebarOpen(true)}
+  className="lg:hidden self-start p-3 rounded-xl theme-panel shadow-sm border text-xl min-w-12 min-h-12 flex items-center justify-center"
+  aria-label="Open navigation menu"
+  aria-expanded={isSidebarOpen}
+  aria-controls="taskflow-sidebar"
+>
+  ☰
+</button>
 
             <div>
               <h1 className="text-3xl md:text-4xl font-extrabold text-purple-950">
